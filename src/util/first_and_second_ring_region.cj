@@ -1,53 +1,36 @@
 package cjgeohash.util
 
 public class FirstAndSecondRingRegion <: FirstRingRegion {
-
-    /** The east east. */
     private var eastEast: String
 
-    /** The east north east. */
     private var eastNorthEast: String
 
-    /** The east south east. */
     private var eastSouthEast: String
 
-    /** The north east north east. */
     private var northEastNorthEast: String
 
-    /** The north north. */
     private var northNorth: String
 
-    /** The north north east. */
     private var northNorthEast: String
 
-    /** The north north west. */
     private var northNorthWest: String
 
-    /** The north west north west. */
     private var northWestNorthWest: String
 
-    /** The south east south east. */
     private var southEastSouthEast: String
 
-    /** The south south. */
     private var southSouth: String
 
-    /** The south south east. */
     private var southSouthEast: String
 
-    /** The south south west. */
     private var southSouthWest: String
 
-    /** The south west south west. */
     private var southWestSouthWest: String
 
-    /** The west north west. */
     private var westNorthWest: String
 
-    /** The west south west. */
     private var westSouthWest: String
 
-    /** The west west. */
     private var westWest: String
 
     public func getEastEast(): String {

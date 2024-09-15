@@ -62,7 +62,6 @@ public class SectionTest {
         var includeMax: Bool
         min = 0
         max = 10
-        // first test case
         index = min
         includeMin = false
         includeMax = false

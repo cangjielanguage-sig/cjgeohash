@@ -10,8 +10,6 @@ import std.collection.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.sort.*
-import encoding.json.*
-import serialization.serialization.*
 
 @Test
 public class LocationExtensionsTest {
@@ -86,15 +84,4 @@ public class LocationExtensionsTest {
             Exp.ExpectWithPrecision(expected[i].getLongitude(), actual[i].getLongitude(), 0.01)
         }
     }
-
-    // /**
-    //  * Test method for {@link LocationExtensions}
-    //  */
-    // @Test(expectedExceptions = { BeanTestException.class, ObjectCreationException.class })
-    // public void testWithBeanTester()
-    // {
-    // 	final BeanTester beanTester = new BeanTester();
-    // 	beanTester.testBean(LocationExtensions.class);
-    // }
-
 }

@@ -3,7 +3,7 @@ package cjgeohash.model
 import std.collection.*
 
 public class Section {
-    //因为仓颉不支持同名方法拥有静态和非静态两种类型
+    //仓颉不支持同名方法拥有静态和非静态两种类型，所以把重载函数改成了静态函数和非静态函数
     public static func isBetweenFirst(min: Int, max: Int, index: Int, includeMin: Bool, includeMax: Bool): Bool {
         if (includeMin && includeMax) {
             if (index >= min && index <= max) {

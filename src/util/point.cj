@@ -9,7 +9,6 @@ public open class Point <: Position {
     private var longitude: Float64
 
     public init(latitude: Float64, longitude: Float64) {
-        //关键字显式调用父类 
         super(latitude, longitude)
         if (!(math.abs(latitude) > 90.0) && !(math.abs(longitude) > 180.0)) {
             this.latitude = latitude

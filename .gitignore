@@ -1,6 +1,6 @@
-/.cache
-/.vscode
-/cov_output
-/reports
-/target
+.cache/
+.vscode/
+target/
+cjpm.lock
+.idea/
 *.cj.macrocall

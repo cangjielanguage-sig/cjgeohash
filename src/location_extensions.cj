@@ -17,43 +17,6 @@ public class LocationExtensions {
         return distancePoints
     }
 
-    /**
-     * Gets the geohash from the given ip address or return an empty String if nothing is found.
-     *
-     * @param lookupService
-     *            the lookup service
-     * @param ipAddress
-     *            the ip address
-     * @return the geohash from ip address or an empty String if nothing is found.
-     */
-    // public static func getGeohashFromIpAddress(lookupService:LookupService,ipAddress:String):String
-    // {
-    // 	let geoHashPoint:GeoHashPoint = getGeoHashPoint(lookupService, ipAddress)
-    // 	// if (geoHashPoint != null)//为空的情况
-    // 	// {
-    // 	// 	return geoHashPoint.getGeohash()
-    // 	// }
-    // 	return geoHashPoint.getGeohash()
-    // 	// return ""
-    // }
-
-    /**
-     * Gets the {@link GeoHashPoint} object from the given ip address or return null if nothing is
-     * found.
-     *
-     * @param lookupService
-     *            the lookup service
-     * @param ipAddress
-     *            the ip address
-     * @return the {@link GeoHashPoint} object from the given ip address or return null if nothing
-     *         is found.
-     */
-    // public static func getGeoHashPoint(lookupService:LookupService,ipAddress:String):GeoHashPoint
-    // {
-    // 	let lc:Location = lookupService.getLocation(ipAddress)
-    // 	return GeoHashPoint(lc.getLatitude(), lc.getLongitude())
-    // }
-
     public static func sortByDistancePoint(distancePoints: ArrayList<DistancePoint>): ArrayList<DistancePoint> {
         if (distancePoints.size > 1) {
             for (i in 0..=distancePoints.size - 2) {

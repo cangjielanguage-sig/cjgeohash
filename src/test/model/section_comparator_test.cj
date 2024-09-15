@@ -112,11 +112,4 @@ public class SectionComparatorTest {
         var expected = actual < 0
         @Expect(expected)
     }
-
-    // @TestCase
-    // func testWithBeanTester()
-    // {
-    // 	final BeanTester beanTester = new BeanTester();
-    // 	beanTester.testBean(SectionComparator.class);
-    // }
 }

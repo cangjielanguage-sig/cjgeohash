@@ -5,8 +5,6 @@ import cjgeohash.util.Point
 import cjgeohash.util.GeoHashPoint
 import std.unittest.*
 import std.unittest.testmacro.*
-import encoding.json.*
-import serialization.serialization.*
 
 @Test
 public class PointTest {
@@ -43,19 +41,13 @@ public class PointTest {
 
     @TestCase
     func testConstructorsWithUnappropriatedLatitudeNumber() {
-        @ExpectThrows[IllegalArgumentException](Point(153.5526394, 10.0067103))
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/Point(153.5526394, 10.0067103))
     }
 
     @TestCase
     func testConstructorsWithUnappropriatedLongitudeNumber() {
-        @ExpectThrows[IllegalArgumentException](Point(53.5526394, 190.0067103))
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/Point(53.5526394, 190.0067103))
     }
-
-    // @TestCase
-    // func verifyEqualsHashcodeAndToStringWithClass()
-    // {
-
-    // }
 
     @TestCase
     func testSetLatitude() {
@@ -73,7 +65,7 @@ public class PointTest {
     @TestCase
     func testSetLatitudeUnappropriateLatitudeNumber() {
         var o1: Point = GeoHashPoint(GeoHashExtensions.encode(53.5526394, 10.0067103))
-        @ExpectThrows[IllegalArgumentException](o1.setLatitude(100.0))
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/o1.setLatitude(100.0))
     }
 
     @TestCase
@@ -96,6 +88,6 @@ public class PointTest {
         var o1: Point
         geohash = GeoHashExtensions.encode(53.5526394, 10.0067103)
         o1 = GeoHashPoint(geohash)
-        @ExpectThrows[IllegalArgumentException](o1.setLongitude(190.0))
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/o1.setLongitude(190.0))
     }
 }

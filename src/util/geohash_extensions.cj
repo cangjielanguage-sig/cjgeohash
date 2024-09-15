@@ -43,7 +43,6 @@ public class GeoHashExtensions {
                         let mask: Option<Int64> = j
                         if (even) {
                             longitudeError /= 2.0
-                            //转换
                             var cd_a: Int64 = cd ?? 0
                             var mask_a: Int64 = mask ?? 0
                             if ((cd_a & mask_a) != 0) {
@@ -200,9 +199,7 @@ public class GeoHashExtensions {
             // 去掉geohash的最后一个字符，作为基础部分 
             var base_arr_pro: Array<Rune> = lowerCaseGeohash_arr[0..lowerCaseGeohash_arr.size - 1] //处理生成中括号的问题
             base = String(base_arr_pro)
-
-            // 从某个映射中获取给定方向的边界字符映射（假设Adjacent.Borders.borders是预定义的）  
-            // let  borderDirection:HashMap<String, String> = Adjacent.Borders.borders.get(direction)
+            // 从某个映射中获取给定方向的边界字符映射 
             let borderDirection: HashMap<String, String> = Borders.border_put(direction)
             // 获取当前类型对应的边界字符  
             let borderDirectionType: String = borderDirection.get(length_type).getOrThrow()
@@ -340,7 +337,6 @@ public class GeoHashExtensions {
         var bottomRightBottomRight = GeoHashExtensions.getAdjacent(bottomRightBottom, Adjacent.RIGHT)
         var bottomBottom = GeoHashExtensions.getAdjacent(adjacentAreas.get(Adjacent.BOTTOM).getOrThrow(),
             Adjacent.BOTTOM)
-        // println("bottomBottom = ${bottomBottom}")
         var bottomLeftBottom = GeoHashExtensions.getAdjacent(adjacentAreas.get(Adjacent.BOTTOM_LEFT).getOrThrow(),
             Adjacent.BOTTOM)
         var bottomLeftBottomLeft = GeoHashExtensions.getAdjacent(bottomLeftBottom, Adjacent.LEFT)
@@ -360,7 +356,6 @@ public class GeoHashExtensions {
         adjacentAreas.put(Adjacent.BOTTOM_RIGHT_BOTTOM, bottomRightBottom)
         adjacentAreas.put(Adjacent.BOTTOM_RIGHT_BOTTOM_RIGHT, bottomRightBottomRight)
         adjacentAreas.put(Adjacent.BOTTOM_BOTTOM, bottomBottom)
-        // println("bottom_bottom = ${adjacentAreas.get("bottom_bottom")}")
         adjacentAreas.put(Adjacent.BOTTOM_LEFT_BOTTOM, bottomLeftBottom)
         adjacentAreas.put(Adjacent.BOTTOM_LEFT_BOTTOM_LEFT, bottomLeftBottomLeft)
         adjacentAreas.put(Adjacent.BOTTOM_LEFT_LEFT, bottomLeftLeft)

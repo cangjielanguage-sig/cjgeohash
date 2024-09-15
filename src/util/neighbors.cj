@@ -6,20 +6,14 @@ import std.unittest
 import std.collection.*
 
 public class Neighbors {
-
-    /** The Constant BOTTOM_LEFT. */
     private static let BOTTOM_LEFT: String = "14365h7k9dcfesgujnmqp0r2twvyx8zb"
 
-    /** The Constant LEFT_BOTTOM. */
     private static let LEFT_BOTTOM: String = "238967debc01fg45kmstqrwxuvhjyznp"
 
-    /** The Constant neighbors. */
     public static var neighbors: HashMap<String, HashMap<String, String>> = HashMap<String, HashMap<String, String>>()
 
-    /** The Constant RIGHT_TOP. */
     private static let RIGHT_TOP: String = "bc01fg45238967deuvhjyznpkmstqrwx"
 
-    /** The Constant TOP_RIGHT. */
     private static let TOP_RIGHT: String = "p0r21436x8zb9dcf5h7kjnmqesgutwvy"
 
     static var right: HashMap<String, String> = HashMap<String, String>()

@@ -1,32 +1,22 @@
 package cjgeohash.util
 
 public open class FirstRingRegion {
-
-    /** The center. */
     private let center: String
 
-    /** The east. */
     private let east: String
 
-    /** The north. */
     private let north: String
 
-    /** The north east. */
     private let northEast: String
 
-    /** The north west. */
     private let northWest: String
 
-    /** The south. */
     private let south: String
 
-    /** The south east. */
     private let southEast: String
 
-    /** The south west. */
     private let southWest: String
 
-    /** The west. */
     private let west: String
 
     public func getCenter(): String {

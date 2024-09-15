@@ -1,7 +1,5 @@
 package cjgeohash.api
 
-import serialization.serialization.*
-
 public abstract class Position {
     public Position(private var latitude: Float64, private var longitude: Float64) {}
 	

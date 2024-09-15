@@ -6,20 +6,14 @@ import std.unittest
 import std.collection.*
 
 public class Borders {
-
-    /** The Constant borders. */
     public static let borders: HashMap<String, HashMap<String, String>> = HashMap<String, HashMap<String, String>>()
 
-    /** The Constant BOTTOM_LEFT. */
     private static let BOTTOM_LEFT: String = "028b"
 
-    /** The Constant LEFT_BOTTOM. */
     private static let LEFT_BOTTOM: String = "0145hjnp"
 
-    /** The Constant RIGHT_TOP. */
     private static let RIGHT_TOP: String = "bcfguvyz"
 
-    /** The Constant TOP_RIGHT. */
     private static let TOP_RIGHT: String = "prxz"
 
     static var right: HashMap<String, String> = HashMap<String, String>()

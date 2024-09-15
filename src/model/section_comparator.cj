@@ -27,13 +27,12 @@ public class SectionComparator {
         return -1
     }
 
-    //补充的
     public func sort(arr: ArrayList<Section>): Unit //降序排列
     {
         var sec: SectionComparator = SectionComparator()
         for (i in 0..arr.size - 1) {
             for (j in i + 1..arr.size) {
-                if (sec.compare(arr[i], arr[j]) == 1) //arr[i] is bigger
+                if (sec.compare(arr[i], arr[j]) == 1)
                 {
                     var temp = Section(arr[i].getStart(), arr[i].getEnd())
                     arr[i] = Section(arr[j].getStart(), arr[j].getEnd())

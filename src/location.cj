@@ -123,7 +123,6 @@ public class Location {
         var lat2: Float64 = loc.latitude
         var lon2: Float64 = loc.longitude
 
-        // Find the great circle distance
         return DistanceCalculator.distance(lat1, lon1, lat2, lon2, KILOMETER)
     }
 }

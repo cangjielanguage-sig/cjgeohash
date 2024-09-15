@@ -210,12 +210,12 @@ public class GeoHashExtensionsTest {
 
     @TestCase
     func testGetAdjacentStringStringDirectionEmptyValue() {
-        @ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAdjacent("u", "")) //抛出空值异常
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/GeoHashExtensions.getAdjacent("u", "")) //抛出空值异常
     }
 
     @TestCase
     func testGetAdjacentStringStringGeohashEmptyValue() {
-        @ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAdjacent("", Adjacent.TOP))
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/GeoHashExtensions.getAdjacent("", Adjacent.TOP))
     }
 
     @TestCase
@@ -245,7 +245,7 @@ public class GeoHashExtensionsTest {
 
     @TestCase
     func testGetAllAdjacentAreasListWithEmptyValue() {
-        @ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAllAdjacentAreasList(""))
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/GeoHashExtensions.getAllAdjacentAreasList(""))
     }
 
     @TestCase
@@ -283,7 +283,7 @@ public class GeoHashExtensionsTest {
 
     @TestCase
     func testGetAllAdjacentAreasMapWithEmptyValue() {
-        @ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAllAdjacentAreasMap(""))
+        @ExpectThrows[IllegalArgumentException](https://gitcode.com/chipichipi/cjgeohash/blob/main/src/test/GeoHashExtensions.getAllAdjacentAreasMap(""))
     }
 
     @TestCase
