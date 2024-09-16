@@ -1,5 +1,4 @@
 <div align="center">
-<img alt="" src="doc/readme_image/SimpleIoc.png" width="20%" />
 <h1>cjgeohash</h1>
 </div>
 
@@ -12,7 +11,7 @@
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
 </p>
 
-## <img alt="" src="doc/readme_image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
+## <img alt="" src="doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
 
 ### 1.1 项目特性
 
