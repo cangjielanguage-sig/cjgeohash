@@ -27,13 +27,7 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 2. testWithBeanTester()测试函数因为目前没有Bean类暂未实现。
 3. LookupService计划单列项目实现，与此相关的类暂未实现。
 
-### 1.3 项目发现
 
-1. 浮点数在复杂计算后的精确度问题
-![1725522239417.png](https://raw.gitcode.com/chipichipi/cjgeohash/attachment/uploads/2ab088e7-050a-44ea-88f0-c614525e4fb7/1725522239417.png '1725522239417.png')
-以上为测试代码
-![1725522207211.jpg](https://raw.gitcode.com/chipichipi/cjgeohash/attachment/uploads/3bedca3f-5972-4bf3-a822-55794fca3e6d/1725522207211.jpg '1725522207211.jpg')（标红处的下一个数字开始与正确结果（Java代码的运算结果）产生误差）
-根据以上代码和测试结果，可以发现Float64类型的对象在复杂计算后精确位最低有两位小数，于是作者在计算误差时设置最大可容忍的精确度为位以降低误差干扰
 ## <img alt="" src="doc/readme_image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
 
 ### 2.1 项目结构
@@ -91,6 +85,7 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 ```
 
 ### 2.2 关键接口说明
+主要是核心类和成员函数说明,详情见 [API](./doc/api.md)
 
 | 名称  | 用途 | 
 | --- | --- |
