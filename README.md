@@ -27,7 +27,7 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 3. LookupService计划单列项目实现，与此相关的类暂未实现。
 
 
-## <img alt="" src="doc/readme_image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
+## <img alt="" src="doc/readme-image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
 
 ### 2.1 项目结构
 
@@ -94,7 +94,7 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 |GeoHashExtensions 类 |主要功能是将 GeoHash 字符串解码成经纬度值并可以对解码结果进行四舍五入操作、将给定的经纬度转换为 GeoHash 字符串、给定一个 GeoHash 字符串和方向计算与该 GeoHash 相邻的 GeoHash、获取指定 GeoHash 的所有相邻区域、计算指定 GeoHash 周围一环或两环区域的 GeoHash 值，形成环绕中心区域的多个相邻区块和获取 25 个相邻的高精度 GeoHash 区域，形成一个 5x5 的区域网格。 |
 |LocationExtensions 类 |主要功能是计算每个位置之间的距离，根据起始点与其他地理位置点之间的距离对地理位置点进行排序 |
 
-## <img alt="" src="doc/readme_image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
+## <img alt="" src="doc/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
 
 ### 3.1 编译构建（Win/Linux/Mac）
 
@@ -651,7 +651,7 @@ cjpm build
     }
 ```
 
-## <img alt="" src="doc/readme_image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
+## <img alt="" src="doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
 
 本项目由 [SIGCANGJIE / 仓颉兴趣组](https://gitcode.com/SIGCANGJIE) 实现并维护。技术支持和意见反馈请提Issue。
 
