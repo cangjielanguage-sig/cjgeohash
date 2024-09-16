@@ -6,7 +6,7 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.55.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.54.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
@@ -85,7 +85,6 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 ```
 
 ### 2.2 关键接口说明
-主要是核心类和成员函数说明,详情见 [API](./doc/api.md)
 
 | 名称  | 用途 | 
 | --- | --- |
@@ -94,18 +93,7 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 | `public static func distanceBetweenPoints(startGeohashValue: String, endGeohashValue: String, measuringUnit: MeasuringUnit): Float64` | 计算通过 GeoHash 编码表示的两个地理位置之间的距离，并使用给定的测量单位。内部解码 GeoHash 得到地理坐标，并调用 `distanceBetweenPoints` 进行计算。 |
 | `public static func toRadians(degrees: Float64): Float64` | 将角度值转换为弧度值，模仿 Java 中的 `toRadians` 函数。 |
 | `public static func toDegrees(radians: Float64): Float64` | 将弧度值转换为角度值，模仿 Java 中的 `toDegrees` 函数。 |
-| `public init(distance: Float64, point: Position)` | 构造函数，初始化 `DistancePoint` 对象，接收一个距离和一个地理位置点作为参数。 |
-| `public func getDistance(): Float64` | 获取 `DistancePoint` 对象的距离值。 |
-| `public func setDistance(distance: Float64): Unit` | 设置 `DistancePoint` 对象的距离值。 |
-| `public func getPoint(): Position` | 获取 `DistancePoint` 对象中的地理位置点。 |
-| `public func setPoint(point: Position): Unit` | 设置 `DistancePoint` 对象中的地理位置点。 |
 | `public func compare(that: DistancePoint): Ordering` | 比较当前 `DistancePoint` 对象和另一个 `DistancePoint` 对象的距离值，返回比较结果。 |
-| `public operator func !=(rhs: DistancePoint): Bool` | 判断两个 `DistancePoint` 对象的距离值是否不相等。 |
-| `public operator func ==(rhs: DistancePoint): Bool` | 判断两个 `DistancePoint` 对象的距离值是否相等。 |
-| `public operator func >(rhs: DistancePoint): Bool` | 判断当前 `DistancePoint` 对象的距离值是否大于另一个 `DistancePoint` 对象的距离值。 |
-| `public operator func <(rhs: DistancePoint): Bool` | 判断当前 `DistancePoint` 对象的距离值是否小于另一个 `DistancePoint` 对象的距离值。 |
-| `public operator func >=(rhs: DistancePoint): Bool` | 判断当前 `DistancePoint` 对象的距离值是否大于或等于另一个 `DistancePoint` 对象的距离值。 |
-| `public operator func <=(rhs: DistancePoint): Bool` | 判断当前 `DistancePoint` 对象的距离值是否小于或等于另一个 `DistancePoint` 对象的距离值。 |
 | `public static func getFactor(enumValue: MeasuringUnit): Float64` | 根据 `MeasuringUnit` 枚举类型的值返回相应的转换因子。函数通过匹配 `enumValue`，返回对应的公里、米或英里转换因子。 |
 | `public func compare(object: Section, compareWithObject: Section): Int` | 比较两个 `Section` 对象，首先比较其起点，若起点相同则比较其起点和终点的和，返回 0 表示相等，返回 1 表示第一个对象大于第二个，返回 -1 表示第一个对象小于第二个。 |
 | `public func sort(arr: ArrayList<Section>): Unit` | 对 `Section` 对象数组进行降序排序，通过两两比较的方式对数组中的元素进行交换，使得较大的区段排在前面。 |
@@ -124,18 +112,6 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 | `public static func border_put(direction: String): HashMap<String, String>`  | 根据 `direction` 设置边界映射，将不同方向的边界存入 `borders` 哈希表中，并返回对应方向的边界值。 |
 |` public func clone(): FirstAndSecondRingRegion`  | 生成并返回 `FirstAndSecondRingRegion` 对象的克隆版本。 |
 | `public func isEqual(expected: FirstAndSecondRingRegion): Bool`  | 比较两个 `FirstAndSecondRingRegion` 对象的各个方向是否相等，返回布尔值。 |
-| `public init(geohash: String)`  | 使用传入的 `geohash` 初始化 `FirstAndSecondRingRegion` 对象，并根据其计算周围方向的地理哈希值。 |
-| `public func getCenter(): String`  | 返回 `FirstRingRegion` 的中心地理哈希值。 |
-| `public func getEast(): String`  | 返回 `FirstRingRegion` 的东侧地理哈希值。 |
-| `public func getNorth(): String`  | 返回 `FirstRingRegion` 的北侧地理哈希值。 |
-| `public func getNorthEast(): String`  | 返回 `FirstRingRegion` 的东北方向地理哈希值。 |
-| `public func getNorthWest(): String`  | 返回 `FirstRingRegion` 的西北方向地理哈希值。 |
-| `public func getSouth(): String`  | 返回 `FirstRingRegion` 的南侧地理哈希值。 |
-| `public func getSouthEast(): String`  | 返回 `FirstRingRegion` 的东南方向地理哈希值。 |
-| `public func getSouthWest(): String`  | 返回 `FirstRingRegion` 的西南方向地理哈希值。 |
-| `public func getWest(): String`  | 返回 `FirstRingRegion` 的西侧地理哈希值。 |
-| `public init(geohash: String)`  | 使用传入的 `geohash` 初始化 `FirstRingRegion`，并计算其周围方向的地理哈希值。 |
-| `public open func clone(): FirstRingRegion`  | 生成并返回 `FirstRingRegion` 对象的克隆版本。 |
 | `public open func isEqual(expected: FirstRingRegion): Bool ` | 比较两个 `FirstRingRegion` 对象的所有方向是否相等，返回布尔值。 |
 |`public static func decode(geohash: String): Array<Float64>`|将给定的 GeoHash 字符串解码成包含经纬度及其误差的数组。|
 |`public static func decodeAndRound(geohash: String): Array<Float64>`|	解码 GeoHash 并根据解码中的误差来四舍五入经纬度到适当的精度。|
@@ -150,17 +126,10 @@ cjgeohash = { git = "https://gitcode.com/chipichipi/cjgeohash.git", output-type 
 |`public static func getLongitude(geohash: String): Float64`	|从 GeoHash 字符串中解码出经度值。|
 |`public static func getPrecision(x: Float64, precision: Float64): Float64`	|对给定数值进行指定小数精度的四舍五入。|
 |`public static func getTwentyFiveAreasMap(geohash: String): HashMap<String, String>`|	获取包含 GeoHash 自身和周围 24 个区域的 Map，分别表示相应的方向。|
-|`public func clone(): GeoHashPoint`	|创建并返回 GeoHashPoint 的一个浅拷贝。|
 |`public func getGeohash(): String`	|获取当前点的 Geohash 编码。|
-|`public func getLat(): Decimal`	|返回点的纬度值，以 Decimal 格式。|
-|`public func getLng(): Decimal`	|返回点的经度值，以 Decimal 格式。|
 |`public func tostring(): String`	|返回包含点坐标和 Geohash 编码的字符串表示。|
 |`public static func neighbor_put(direction: String): HashMap<String, String>`	|根据给定方向获取相邻区域的映射表。|
 |`public func compareTo(other: Point): Int`	|比较当前点与另一个点的纬度和经度，返回比较结果。|
-|`public override func setLatitude(latitude: Float64): Unit`	|设置点的纬度值，如果超出范围则抛出异常。|
-|`public override func setLongitude(longitude: Float64): Unit`	|设置点的经度值，如果超出范围则抛出异常。|
-|`public override func getLatitude(): Float64`	|获取点的纬度值。|
-|`public override func getLongitude(): Float64	`|获取点的经度值。|
 |`public func toString(): String`	|返回点的纬度和经度的字符串表示。|
 |`public static func getDistancePoints(startPoint: Position, geohashes: ArrayList<Position>, measuringUnit: MeasuringUnit): ArrayList<|DistancePoint>`	|计算起始点到多个 GeoHash 点的距离，返回包含距离信息的 DistancePoint 列表。|
 |`public static func sortByDistancePoint(distancePoints: ArrayList<DistancePoint>): ArrayList<DistancePoint>`	|根据距离对 DistancePoint 列表进行排序。|
@@ -180,7 +149,7 @@ cjpm build
 
 #### 3.2.1 对DistanceCalculator类的测试
 
-##### 3.2.1.1给出GeoHash值（或坐标）和三种长度单位测试计算球面距离和估算球面距离
+##### 3.2.1.1给出GeoHash值、坐标和三种长度单位计算球面距离和估算球面距离
 ```cangjie
 	@TestCase
 	func testDistance()
@@ -195,13 +164,11 @@ cjpm build
 
 		actual = DistanceCalculator.distanceBetweenPoints(ludwigsburg, alterTeichweg,
 			"KILOMETER")
-		//Float64 的精度约为小数点后 15 位，Float32 的精度约为小数点后 6 位，Float16 的精度约为小数点后 3 位。
 		expected = 525.900819206552910146
 		var actual_bool:Bool = DistanceCalculator.precision_convert(expected, actual, "KILOMETER")
 		@Assert(true, actual_bool)
 	}
 ```
-##### 3.2.1.2测试 DistanceCalculator.distanceBetweenPoints 方法在不同单位（公里、英里、米）下是否能正确计算两个 GeoHash 字符串表示的地理位置之间的距离
 ```cangjie
 @TestCase
     func testDistanceBetweenPoints() {
@@ -212,7 +179,6 @@ cjpm build
         let a:Array<Rune>=alterTeichwegGeohash.toRuneArray()
         let subGeohash_pre:Rune=a[0]
 		let subGeohash:String = subGeohash_pre.toString()
-        //初始化的问题，把初始化写在函数里面
 		var firstRingCells:HashMap<String, String> = GeoHashExtensions.getAllAdjacentAreasMap(subGeohash)
 		var ludwigsburg:Position = GeoHashPoint(48.889380,9.190459)
 		
@@ -239,11 +205,9 @@ cjpm build
     }
 ```
 
-
-
 #### 3.2.2 测试DistancePoint类
 
-##### 3.2.2.1 测试compareTo方法
+##### 3.2.2.1 比较两个DistancePoint对象大小
 ```cangjie
 	@TestCase
 	func testCompareTo()
@@ -264,45 +228,10 @@ cjpm build
 		@Assert(expected,true)
 	}
 ```
-##### 3.2.2.1 测试 DistancePoint 类的构造函数
-```cangjie
-	@TestCase
-	func testConstructors()
-	{
-		var model:DistancePoint = DistancePoint(Point(0.0,0.0), 1.0)
-
-        let judge:Bool=model is DistancePoint
-        @Assert(judge,true)
-	}
-
-```
-##### 3.2.2.1 测试 DistancePoint 类的相等性
-```cangjie
-	@TestCase
-	func testEqualsObject()
-	{
-		var point:Position
-		var distance:Float64
-
-		var expected:DistancePoint = DistancePoint(Point(20.0,0.1),1000.0)
-		var actual:DistancePoint = DistancePoint(Point(3.5,0.2), 20.0)
-
-		var judge:Int64=expected.compareTo(actual)
-		@Assert(judge, 1)
-
-		point = Point(20.0,0.1)
-		distance = 1000.0
-		let distancePoint:DistancePoint = DistancePoint(point, distance)
-		var judge2:Int64=expected.compareTo(distancePoint)
-		@Assert(judge2, 0)
-	}
-```
-
-
 
 #### 3.2.3 测试GeoHashExtensions类
 
-##### 3.2.3.1 通过几个已知的地理哈希字符串，验证解码后的经纬度坐标是否与预期值一致
+##### 3.2.3.1 通过几个已知的地理哈希字符串获取解码后的经纬度坐标
 ```cangjie
 @TestCase
 	func testDecode()
@@ -376,37 +305,7 @@ cjpm build
 		@Assert(true, judge2)
 	}
 ```
-##### 3.2.3.3 验证方法对于无效输入（如空字符串）的鲁棒性
-```cangjie
-@TestCase
-	func testDecodeWithEmptyValue()
-	{
-		@ExpectThrows[IllegalArgumentException](GeoHashExtensions.decode(""))
-	}
-```
-##### 3.2.3.4 通过几个已知的经纬度坐标，验证编码后的地理哈希字符串是否与预期值一致
-```cangjie
-	@TestCase
-	func testEncode()
-	{
-		var expected:String
-		var actual:String
-
-		actual = GeoHashExtensions.encode(53.5526394, 10.0067103)
-		expected = "u1x0esywtr81"
-		@Assert(expected, actual)
-
-		actual = GeoHashExtensions.encode(30.0, -90.0)
-		expected = "9vrfxvrfxvrf"
-		@Assert(expected, actual)
-
-		actual = GeoHashExtensions.encode(51.4797, -0.0124)
-		expected = "gcpuzewfzp9u"
-		@Assert(expected, actual)
-	}
-
-```
-##### 3.2.3.5 测试了多种组合情况，包括单独字符的相邻关系以及整个地理哈希字符串的相邻关系
+##### 3.2.3.4 测试获取单独字符的相邻关系以及整个地理哈希字符串的相邻关系
 ```cangjie
 	@TestCase
 	func testGetAdjacentStringString()
@@ -481,7 +380,7 @@ cjpm build
 	}
 
 ```
-##### 3.2.3.6 测试了通过部分地理哈希字符串（如截取前7个字符）来获取相邻的地理哈希字符串
+##### 3.2.3.5 测试了通过部分地理哈希字符串（如截取前7个字符）来获取相邻的地理哈希字符串
 ```cangjie
 	@TestCase
 	func testGetAdjacentStringStringArray()
@@ -529,23 +428,7 @@ cjpm build
 		@Assert(expected, actual)
 	}
 ```
-##### 3.2.3.7 验证方法对于无效输入（如空字符串作为方向）的鲁棒性
-```cangjie
-	@TestCase
-	func testGetAdjacentStringStringDirectionEmptyValue()
-	{
-		@ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAdjacent("u", ""))//抛出空值异常
-	}
-```
-##### 3.2.3.8 验证方法对于无效输入（如空字符串作为方向）的鲁棒性
-```cangjie
-	@TestCase
-	func testGetAdjacentStringStringGeohashEmptyValue()
-	{
-		@ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAdjacent("", Adjacent.TOP))
-	}
-```
-##### 3.2.3.9 使用一个具体的 GeoHash 字符串作为输入，并验证返回的列表是否与预期的列表匹配
+##### 3.2.3.6 使用一个具体的 GeoHash 字符串作为输入，并验证返回的列表是否与预期的列表匹配
 ```cangjie
 	@TestCase
 	func testGetAllAdjacentAreasList()
@@ -575,15 +458,7 @@ cjpm build
 
 	}
 ```
-##### 3.2.3.10 验证了方法对于无效输入的鲁棒性
-```cangjie
-	@TestCase
-	func testGetAllAdjacentAreasListWithEmptyValue()
-	{
-		@ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAllAdjacentAreasList(""))
-	}
-```
-##### 3.2.3.11 验证返回的映射中的键（方向）和值（GeoHash 字符串）是否与预期的映射匹配
+##### 3.2.3.7 验证返回的映射中的键（方向）和值（GeoHash 字符串）是否与预期的映射匹配
 ```cangjie
 	@TestCase
 	func testGetAllAdjacentAreasMap()
@@ -620,15 +495,7 @@ cjpm build
     } 
 
 ```
-##### 3.2.3.12 验证方法对于无效输入的鲁棒性
-```cangjie
-	@TestCase
-	func testGetAllAdjacentAreasMapWithEmptyValue()
-	{
-		@ExpectThrows[IllegalArgumentException](GeoHashExtensions.getAllAdjacentAreasMap(""))
-	}
-```
-##### 3.2.3.13 测试 GeoHashExtensions.getFirstAndSecondRingRegion 方法是否能正确返回给定 GeoHash 的第一和第二环区域的表示
+##### 3.2.3.8 测试 GeoHashExtensions.getFirstAndSecondRingRegion 方法是否能正确返回给定 GeoHash 的第一和第二环区域的表示
 ```cangjie
 	@TestCase
 	func testGetFirstAndSecondRingRegion()
@@ -645,7 +512,7 @@ cjpm build
 		@Assert(judge, true)
 	}
 ```
-##### 3.2.3.14 测试 GeoHashExtensions.getFirstRingRegion 方法是否能正确返回给定 GeoHash 的第一环区域的表示
+##### 3.2.3.9 测试 GeoHashExtensions.getFirstRingRegion 方法是否能正确返回给定 GeoHash 的第一环区域的表示
 ```cangjie
 	@TestCase
 	func testGetFirstRingRegion()
@@ -661,39 +528,7 @@ cjpm build
 		@Assert(judge, true)
 	}
 ```
-##### 3.2.3.15 测试 GeoHashExtensions.getLatitude 方法是否能从给定的 GeoHash 字符串中正确提取纬度值
-```cangjie
-	@TestCase
-	func testGetLatitude()
-	{
-		var actual:Float64
-		var expected:Float64
-		var geohash:String
 
-		geohash = GeoHashExtensions.encode(53.5526394, 10.0067103)
-
-		actual = GeoHashExtensions.getLatitude(geohash)
-		expected = 53.552639
-		@Assert(expected, actual)
-	}
-
-```
-##### 3.2.3.16 测试 GeoHashExtensions.getLongitude 方法是否能从给定的 GeoHash 字符串中正确提取经度值
-```cangjie
-	@TestCase
-	func testGetLongitude()
-	{
-		var actual:Float64
-		var expected:Float64
-		var geohash:String
-
-		geohash = GeoHashExtensions.encode(53.5526394, 10.0067103)
-
-		actual = GeoHashExtensions.getLongitude(geohash)
-		expected = 10.006710
-		@Assert(expected, actual)
-	}
-```
 
 #### 3.2.4 测试GeoHashPoint类
 
@@ -811,60 +646,8 @@ cjpm build
 		@ExpectThrows[IllegalArgumentException](Point(53.5526394, 190.0067103))
 	}
 ```
-##### 3.2.5.3 测试 setLatitude 方法的行为
-```cangjie
-	@TestCase
-	func testSetLatitude()
-	{
-		var actual:Float64
-		var expected:Float64
-		var o1:Point
-		o1 = GeoHashPoint(GeoHashExtensions.encode(53.5526394, 10.0067103))
-		o1.setLatitude(52.0)
-        println("o1.lat = ${o1.getLatitude()}")
-		actual = o1.getLatitude()
-		expected = 52.0
-		@Assert(expected, actual)
-	}
-    
-	@TestCase
-	func testSetLatitudeUnappropriateLatitudeNumber()
-	{
-		var o1:Point = GeoHashPoint(GeoHashExtensions.encode(53.5526394, 10.0067103))
-		@ExpectThrows[IllegalArgumentException](o1.setLatitude(100.0))
-	}
-```
-##### 3.2.5.4 测试 setLongitude 方法
-```cangjie
-	@TestCase
-	func testSetLongitude()
-	{
-		var actual:Float64
-		var expected:Float64
-		var geohash:String
-		var o1:Point
-		geohash = GeoHashExtensions.encode(53.5526394, 10.0067103)
 
-		o1 = GeoHashPoint(geohash)
-		o1.setLongitude(9.8)
-		actual = o1.getLongitude()
-		expected = 9.8
-		@Assert(expected, actual)
-	}
-	@TestCase
-	func testSetLongitudeWithUnappropriatedNumber()
-	{
-		var geohash:String
-		var o1:Point
-		geohash = GeoHashExtensions.encode(53.5526394, 10.0067103)
-		o1 = GeoHashPoint(geohash)
-		@ExpectThrows[IllegalArgumentException](o1.setLongitude(190.0))
-	}
-```
-
-#### 3.2.6 测试MeasuringUnit类
-
-##### 3.2.6.1 testGetKILOMETERFactor方法测试目标：验证 getFactor 方法对于 KILOMETER 测量单位的返回值是否正确。
+#### 3.2.6 测试MeasuringUnit类单位转换
 
 ```cangjie
     @TestCase
@@ -876,7 +659,6 @@ cjpm build
         @Assert(actual, expected)
     }
 ```
-##### 3.2.6.2 testGetMETERFactor方法测试目标：验证 getFactor 方法对于 METER 测量单位的返回值是否正确。
 ```cangjie
     @TestCase
     func testGetMETERFactor() {
@@ -887,7 +669,6 @@ cjpm build
         @Assert(actual, expected)
     }
 ```
-##### 3.2.6.3 testGetMILEFactor方法测试目标：验证 getFactor 方法对于 MILE 测量单位的返回值是否正确。
 
 ```cangjie
     @TestCase
@@ -901,7 +682,7 @@ cjpm build
 }
 ```
 
-#### 3.2.7 测试SectionComparatorTest类
+#### 3.2.7 测试SectionComparatorTest类对Section对象的比较和排序功能
 ##### 3.2.7.1 testCompare方法测试目标：验证 SectionComparator 对象的 sort 方法是否能够正确排序 Section 对象列表。
 
 ```cangjie
@@ -972,6 +753,7 @@ cjpm build
     }
 ```
 #### 3.2.8 测试SectionComparatorTest类
+
 ##### 3.2.8.1 testIsBetween方法测试 Section 类的 isBetweenSecond 方法，检查一个区间是否在另一个区间内。
 
 ```cangjie
