@@ -31,45 +31,50 @@
 
 ```shell
 .
-├── README.md
-├── LICENSE
 ├── cjpm.toml
-|
+├── doc
+│   └── readme-image
+│       ├── readme-icon-compile.png
+│       ├── readme-icon-contribute.png
+│       ├── readme-icon-framework.png
+│       └── readme-icon-introduction.png
+├── LICENSE
+├── README.md
 └── src
-	└── api
-    	└── position.cj
-    └── distance
-    	├── distance_calculator.cj
-        ├── measuring_unit.cj
-        └── distance_point.cj
-    └── model
-    	├── section.cj
-        ├── section_comparator.cj
-        └── sectionizer.cj
-	└── test					# 测试代码
-    	└── distance
-        	└── enums
-        		├── alignment.cj
-            	├── cell_size.cj
-            	└── cs.cj
-        	├── distance_calculator_test.cj
-            ├── measuring_unit_test.cj
-            └── distance_point_test.cj
-		└── model
-        	├── section_comparator_test.cj
-        	└── section_test.cj
-       	└── util
-        	└── exp.cj
-		├── first_and_second_ring_region_test.cj
-        ├── first_ring_region_test.cj
-        ├── geohash_extensions_test.cj
-        ├── geohash_point_test.cj
-       	├── location_extensions_test.cj
-        ├── first_and_second_ring_region_test.cj
-       	└── point_test.cj
-
-    └── util             # 核心代码
-    	├── adjacent.cj
+    ├── api
+    │   └── position.cj
+    ├── distance
+    │   ├── distance_calculator.cj
+    │   ├── distance_point.cj
+    │   └── measuring_unit.cj
+    ├── location.cj
+    ├── location_extensions.cj
+    ├── model
+    │   ├── section.cj
+    │   ├── section_comparator.cj
+    │   └── sectionizer.cj
+    ├── test
+    │   ├── distance
+    │   │   ├── distance_calculator_test.cj
+    │   │   ├── distance_point_test.cj
+    │   │   ├── enums
+    │   │   │   ├── alignment.cj
+    │   │   │   ├── cell_size.cj
+    │   │   │   └── cs.cj
+    │   │   └── measuring_unit_test.cj
+    │   ├── first_and_second_ring_region_test.cj
+    │   ├── first_ring_region_test.cj
+    │   ├── geohash_extensions_test.cj
+    │   ├── geohash_point_test.cj
+    │   ├── location_extensions_test.cj
+    │   ├── model
+    │   │   ├── section_comparator_test.cj
+    │   │   └── section_test.cj
+    │   ├── point_test.cj
+    │   └── util
+    │       └── expect.cj
+    └── util
+        ├── adjacent.cj
         ├── borders.cj
         ├── first_and_second_ring_region.cj
         ├── first_ring_region.cj
@@ -77,8 +82,6 @@
         ├── geohash_point.cj
         ├── neighbors.cj
         └── point.cj
-    └── location.cj
-    └── location_extensions.cj
 ```
 
 ### 2.2 关键接口说明
