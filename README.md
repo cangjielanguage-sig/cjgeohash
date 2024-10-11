@@ -17,7 +17,8 @@
 
 1. 本项目是使用仓颉实现的一个简单的库，可以帮助仓颉开发人员使用GeoHash算法，以便基于自定义维度和经度创建地理代码，将空间划为多个形状。可以应用于从纬度和经度生成GeoHash代码或用GeoHash代码反向生成纬度和经度
 2. 该库不依赖其他库
-3. 本项目迁移自(https://github.com/astrapi69/jgeohash) 
+3. 因为库中包含的时间数据库的影响，本项目目前只适合在Linux系统或WSL系统上运行
+4. 本项目迁移自(https://github.com/astrapi69/jgeohash) 
 
 ### 1.2 项目已知问题
 1. testEqualsHashcodeAndToString()测试函数没有严格按照原始项目实现。目前相关类没有实现Hashable接口，暂不支持计算hashcode。
