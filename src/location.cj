@@ -3,6 +3,9 @@ package cjgeohash
 import std.math.*
 import cjgeohash.distance.*
 
+/*
+因为这来自Java 的com.maxmind.geoip包，所以
+*/
 public class Location {
     private var countryCode: String
     private var countryName: String
@@ -15,9 +18,12 @@ public class Location {
     private var area_code: Int
     private var metro_code: Int
 
+    /*
     private static let EARTH_DIAMETER = 2.0 * 6371.0
-    private static let pi = 3.1415926535897932
     private static let RAD_CONVERT = pi / 180.0
+    private static let pi = 3.1415926535897932
+    因为RAD_CONVERT,EARTH_DIAMETER,pi暂时未使用，所以这里注释掉
+    */
 
     public init(countryCode: String, countryName: String, region: String, city: String, postalCode: String,
         latitude: Float64, longitude: Float64, dma_code: Int, area_code: Int, metro_code: Int) {
@@ -114,9 +120,15 @@ public class Location {
     }
 
     public func distance(loc: Location): Float64 {
+        /*
         var delta_lat: Float64
         var delta_lon: Float64
         var temp: Float64
+        在项目中无法用到，所以使用弃元代替        
+        */
+        var _: Float64
+        var _: Float64
+        var _: Float64
 
         var lat1: Float64 = latitude
         var lon1: Float64 = longitude

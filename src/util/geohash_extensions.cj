@@ -40,11 +40,11 @@ public class GeoHashExtensions {
                     throw IllegalArgumentException("Invalid character in geohash:  ${i_Rune}")
                 } else {
                     for (j in bits) {
-                        let mask: Option<Int64> = j
+                        let mask:Int64 = j
                         if (even) {
                             longitudeError /= 2.0
                             var cd_a: Int64 = cd ?? 0
-                            var mask_a: Int64 = mask ?? 0
+                            var mask_a: Int64 = mask
                             if ((cd_a & mask_a) != 0) {
                                 longitudeInterval[0] = (longitudeInterval[0] + longitudeInterval[1]) / 2.0
                             } else {
@@ -53,7 +53,7 @@ public class GeoHashExtensions {
                         } else {
                             latitudeError /= 2.0
                             var cd_a = cd ?? 0
-                            var mask_a = mask ?? 0
+                            var mask_a = mask
                             if ((cd_a & mask_a) != 0) {
                                 latitudeInterval[0] = (latitudeInterval[0] + latitudeInterval[1]) / 2.0
                             } else {
@@ -207,7 +207,11 @@ public class GeoHashExtensions {
             let borderDirectionType_arr: Array<Rune> = borderDirectionType.toRuneArray()
 
             if (borderDirectionType_arr.indexOf(lastChar) != None) {
+                /*
                 let indexOfLastChar: Int64 = borderDirectionType_arr.indexOf(lastChar).getOrThrow()
+                因为indexOfLastChar没有使用，所以改用弃元
+                */
+                let _: Int64 = borderDirectionType_arr.indexOf(lastChar).getOrThrow()
                 if (!base.isEmpty()) {
                     base = getAdjacent(base, direction)
                 }

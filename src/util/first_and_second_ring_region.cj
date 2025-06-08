@@ -126,12 +126,11 @@ public class FirstAndSecondRingRegion <: FirstRingRegion {
     }
 
     public func isEqual(expected: FirstAndSecondRingRegion): Bool {
-        var judge: Bool
         if (expected.eastEast == this.eastEast && expected.eastNorthEast == this.eastNorthEast &&
             expected.eastSouthEast == this.eastSouthEast && expected.northEastNorthEast == this.northEastNorthEast &&
             expected.northNorth == this.northNorth && expected.northNorthEast == this.northNorthEast &&
-            expected.northNorthWest == this.northNorthWest && expected.northWestNorthWest == this.northWestNorthWest
-            && expected.southEastSouthEast == this.southEastSouthEast && expected.southSouth == this.southSouth &&
+            expected.northNorthWest == this.northNorthWest && expected.northWestNorthWest == this.northWestNorthWest&& 
+            expected.southEastSouthEast == this.southEastSouthEast && expected.southSouth == this.southSouth &&
             expected.southSouthEast == this.southSouthEast && expected.southSouthWest == this.southSouthWest &&
             expected.southWestSouthWest == this.southWestSouthWest && expected.westNorthWest == this.westNorthWest &&
             expected.westSouthWest == this.westSouthWest && expected.westWest == this.westWest) {

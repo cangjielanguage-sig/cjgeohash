@@ -39,7 +39,6 @@ public open class Point <: Position {
             return 1
         } else {
             throw IllegalArgumentException("compareTo inconsistent with equals.")
-            return 0;
         }
     }
 

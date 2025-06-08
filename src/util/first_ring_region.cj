@@ -73,11 +73,10 @@ public open class FirstRingRegion {
     }
 
     public open func isEqual(expected: FirstRingRegion): Bool {
-        var judge: Bool
         if (expected.center == this.center && expected.east == this.east && expected.north == this.north &&
-            expected.northEast == this.northEast
-            && expected.northWest == this.northWest && expected.south == this.south && expected.southEast == this.
-            southEast && expected.southWest == this.southWest && expected.west == this.west) {
+            expected.northEast == this.northEast&& 
+            expected.northWest == this.northWest && expected.south == this.south && expected.southEast == this.southEast && 
+            expected.southWest == this.southWest && expected.west == this.west) {
             return true
         } else {
             return false

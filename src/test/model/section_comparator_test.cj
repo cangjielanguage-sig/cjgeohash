@@ -6,7 +6,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.collection.*
 
-@Test
+// @Test
 public class SectionComparatorTest {
     var first: Section = Section(10, 12)
     var fourth: Section = Section(0, 2)
@@ -18,9 +18,12 @@ public class SectionComparatorTest {
         return actual
     }
 
-    protected func newComparator(): SectionComparator {
-        return SectionComparator()
-    }
+    /*
+    因为这个函数暂未使用，所以这里注释掉
+    */
+    // protected func newComparator(): SectionComparator {
+    //     return SectionComparator()
+    // }
 
     protected func newExpectedSortedList(): ArrayList<Section> {
         var expected: ArrayList<Section> = ArrayList(third, first, second, fourth) //降序排列
@@ -55,61 +58,65 @@ public class SectionComparatorTest {
     public func newO2LessThan(): Section {
         return Section(0, 2)
     }
+}
 
-    @TestCase
-    func testCompare() {
-        // super.testCompare()
-        var actual: ArrayList<Section>
-        var expected: ArrayList<Section>
-        actual = newActualList()
-        expected = newExpectedUnsortedList()
-        for (i in 0..actual.size) {
-            @Expect(expected[i].getEnd(), actual[i].getEnd())
-            @Expect(expected[i].getStart(), actual[i].getStart())
-        }
-        var sec: SectionComparator = SectionComparator()
-        sec.sort(actual)
-        expected = newExpectedSortedList()
-        for (i in 0..actual.size) {
-            @Expect(expected[i].getEnd(), actual[i].getEnd())
-            @Expect(expected[i].getStart(), actual[i].getStart())
-        }
+@Test
+func testCompare():Unit {
+    // super.testCompare()
+    var sectionComparatorTest=SectionComparatorTest()
+    var actual: ArrayList<Section>
+    var expected: ArrayList<Section>
+    actual = sectionComparatorTest.newActualList()
+    expected = sectionComparatorTest.newExpectedUnsortedList()
+    for (i in 0..actual.size) {
+        @Expect(expected[i].getEnd(), actual[i].getEnd())
+        @Expect(expected[i].getStart(), actual[i].getStart())
     }
-
-    @TestCase
-    func testEqual() {
-        var sec: SectionComparator = SectionComparator()
-        var o1 = newO1Equal()
-        var o2 = newO2Equal()
-        var actual = sec.compare(o1, o2)
-        var expected = actual == 0
-        @Expect(expected)
-        o1 = newO1Equal()
-        o2 = o1
-        actual = sec.compare(o1, o2)
-        expected = actual == 0
-        @Expect(expected)
+    var sec: SectionComparator = SectionComparator()
+    sec.sort(actual)
+    expected = sectionComparatorTest.newExpectedSortedList()
+    for (i in 0..actual.size) {
+        @Expect(expected[i].getEnd(), actual[i].getEnd())
+        @Expect(expected[i].getStart(), actual[i].getStart())
     }
+}
 
-    @TestCase
-    func testGreaterThan() {
-        var sec: SectionComparator = SectionComparator()
-        var o1 = newO1GreaterThan()
-        var o2 = newO2GreaterThan()
-        var actual = sec.compare(o1, o2)
+@Test
+func testEqual():Unit {
+    var sectionComparatorTest=SectionComparatorTest()
+    var sec: SectionComparator = SectionComparator()
+    var o1 = sectionComparatorTest.newO1Equal()
+    var o2 = sectionComparatorTest.newO2Equal()
+    var actual = sec.compare(o1, o2)
+    var expected = actual == 0
+    @Expect(expected)
+    o1 = sectionComparatorTest.newO1Equal()
+    o2 = o1
+    actual = sec.compare(o1, o2)
+    expected = actual == 0
+    @Expect(expected)
+}
 
-        var expected: Bool = actual > 0
-        @Expect(expected)
-    }
+@Test
+func testGreaterThan():Unit {
+    var sectionComparatorTest=SectionComparatorTest()
+    var sec: SectionComparator = SectionComparator()
+    var o1 = sectionComparatorTest.newO1GreaterThan()
+    var o2 = sectionComparatorTest.newO2GreaterThan()
+    var actual = sec.compare(o1, o2)
 
-    @TestCase
-    func testLessThan() {
-        var sec: SectionComparator = SectionComparator()
-        var o1 = newO1LessThan()
-        var o2 = newO2LessThan()
-        var actual = sec.compare(o1, o2)
-        println("actual = ${actual}")
-        var expected = actual < 0
-        @Expect(expected)
-    }
+    var expected: Bool = actual > 0
+    @Expect(expected)
+}
+
+@Test
+func testLessThan():Unit {
+    var sectionComparatorTest=SectionComparatorTest()
+    var sec: SectionComparator = SectionComparator()
+    var o1 = sectionComparatorTest.newO1LessThan()
+    var o2 = sectionComparatorTest.newO2LessThan()
+    var actual = sec.compare(o1, o2)
+    // println("actual = ${actual}")
+    var expected = actual < 0
+    @Expect(expected)
 }
