@@ -111,23 +111,20 @@ cjpm build
 ##### 3.2.1.1给出GeoHash值、坐标和三种长度单位计算球面距离和估算球面距离
 ##### 展示估算
 ```cangjie
-	@TestCase
-	func testDistance()
-	{
-		let actual:Float64
-		let expected:Float64
+    @TestCase
+    func testDistanceBetweenPointsPositionPositionMeasuringUnit() {
+        let actual: Float64
+        let expected: Float64
 
-		let alterTeichwegGeohash:String = "u1x0v54rmjwej"
-		let coordinates:Array<Float64> = GeoHashExtensions.decodeAndRound(alterTeichwegGeohash)
-		let alterTeichweg:Position = Point(coordinates[0], coordinates[1])
-		let ludwigsburg:Position = GeoHashPoint(48.889380,9.190459)
+        let alterTeichwegGeohash: String = "u1x0v54rmjwej"
+        let coordinates: Array<Float64> = GeoHashExtensions.decodeAndRound(alterTeichwegGeohash)
+        let alterTeichweg: Position = Point(coordinates[0], coordinates[1])
+        let ludwigsburg: Position = GeoHashPoint(48.889380, 9.190459)
 
-		actual = DistanceCalculator.distanceBetweenPoints(ludwigsburg, alterTeichweg,
-			"KILOMETER")
-		expected = 525.900819206552910146
-		var actual_bool:Bool = DistanceCalculator.precision_convert(expected, actual, "KILOMETER")
-		@Assert(true, actual_bool)
-	}
+        actual = DistanceCalculator.distanceBetweenPoints(ludwigsburg, alterTeichweg, KILOMETER)
+        expected = 525.875517661088
+        @Expect(expected, actual)
+    }
 ```
 ##### 展示三种长度单位选择
 ```cangjie
