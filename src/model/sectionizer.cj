@@ -21,7 +21,7 @@ public class Sectionizer {
         for (i in 0..mSize) {
             for (j in 0..rSize) {
                 if (mergeItems[i].getStart() == toRemove[j].getStart() && mergeItems[i].getEnd() == toRemove[j].getEnd()) {
-                    mergeItems.remove(i)
+                    mergeItems.remove(at: i)
                 }
             }
         }
@@ -33,17 +33,17 @@ public class Sectionizer {
         var mergedItem: Section = merge(clonedItem, sourceItem)
         if (!equals(clonedItem, mergedItem)) {
             if (!contains(mergedItems, mergedItem)) {
-                mergedItems.append(mergedItem);
+                mergedItems.add(mergedItem);
             }
             if (!contains(toRemove, clonedItem)) {
-                toRemove.append(clonedItem);
+                toRemove.add(clonedItem);
             }
             if (!contains(toRemove, sourceItem) && !equals(mergedItem, sourceItem)) {
-                toRemove.append(sourceItem);
+                toRemove.add(sourceItem);
             }
         } else {
             if (!contains(mergedItems, sourceItem)) {
-                mergedItems.append(sourceItem)
+                mergedItems.add(sourceItem)
             }
         }
     }
@@ -88,7 +88,7 @@ public class Sectionizer {
         for (sourceItem in sourceItems) {
             if (equals(clonedItem, sourceItem)) {
                 if (!contains(mergedItems, sourceItem)) {
-                    mergedItems.append(sourceItem)
+                    mergedItems.add(sourceItem)
                 }
                 continue
             }

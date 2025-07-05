@@ -14,7 +14,7 @@ public class SectionComparatorTest {
     var third: Section = Section(17, 19)
 
     protected func newActualList(): ArrayList<Section> {
-        var actual: ArrayList<Section> = ArrayList(first, second, third, fourth)
+        var actual: ArrayList<Section> = ArrayList([first, second, third, fourth])
         return actual
     }
 
@@ -26,12 +26,12 @@ public class SectionComparatorTest {
     // }
 
     protected func newExpectedSortedList(): ArrayList<Section> {
-        var expected: ArrayList<Section> = ArrayList(third, first, second, fourth) //降序排列
+        var expected: ArrayList<Section> = ArrayList([third, first, second, fourth]) //降序排列
         return expected
     }
 
     protected func newExpectedUnsortedList(): ArrayList<Section> {
-        var expected: ArrayList<Section> = ArrayList(first, second, third, fourth)
+        var expected: ArrayList<Section> = ArrayList([first, second, third, fourth])
         return expected
     }
 

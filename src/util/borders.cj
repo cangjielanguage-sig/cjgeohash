@@ -25,22 +25,22 @@ public class Borders {
     static var bottom: HashMap<String, String> = HashMap<String, String>()
 
     public static func border_put(direction: String): HashMap<String, String> {
-        right.put(Adjacent.EVEN, Borders.RIGHT_TOP)
-        right.put(Adjacent.ODD, Borders.TOP_RIGHT)
+        right.add(Adjacent.EVEN, Borders.RIGHT_TOP)
+        right.add(Adjacent.ODD, Borders.TOP_RIGHT)
 
-        left.put(Adjacent.EVEN, Borders.LEFT_BOTTOM)
-        left.put(Adjacent.ODD, Borders.BOTTOM_LEFT)
+        left.add(Adjacent.EVEN, Borders.LEFT_BOTTOM)
+        left.add(Adjacent.ODD, Borders.BOTTOM_LEFT)
 
-        top.put(Adjacent.EVEN, Borders.TOP_RIGHT)
-        top.put(Adjacent.ODD, Borders.RIGHT_TOP)
+        top.add(Adjacent.EVEN, Borders.TOP_RIGHT)
+        top.add(Adjacent.ODD, Borders.RIGHT_TOP)
 
-        bottom.put(Adjacent.EVEN, Borders.BOTTOM_LEFT)
-        bottom.put(Adjacent.ODD, Borders.LEFT_BOTTOM)
+        bottom.add(Adjacent.EVEN, Borders.BOTTOM_LEFT)
+        bottom.add(Adjacent.ODD, Borders.LEFT_BOTTOM)
 
-        borders.put(Adjacent.TOP, right)
-        borders.put(Adjacent.BOTTOM, left)
-        borders.put(Adjacent.RIGHT, top)
-        borders.put(Adjacent.LEFT, bottom)
+        borders.add(Adjacent.TOP, right)
+        borders.add(Adjacent.BOTTOM, left)
+        borders.add(Adjacent.RIGHT, top)
+        borders.add(Adjacent.LEFT, bottom)
         let target: HashMap<String, String> = Borders.borders.get(direction).getOrThrow()
         return target
     }

@@ -18,7 +18,7 @@ public class GeoHashExtensions {
     public static func decode(geohash: String): Array<Float64> {
         var counter: Int64 = 0
         for (c in BASE_32) {
-            DECODE_MAP.put(c, counter)
+            DECODE_MAP.add(c, counter)
             counter++
         }
         if (geohash.isEmpty()) {
@@ -152,7 +152,7 @@ public class GeoHashExtensions {
             } else {
                 // 使用BASE_32数组（未在代码片段中定义）将收集到的位转换为Base32字符  
 
-                // geohash.append(BASE_32[ch]);  
+                // geohash.add(BASE_32[ch]);  
                 geohash = geohash + BASE_32[ch]
                 // 重置位计数器和字符变量，以便收集下一个字符的位  
                 bit = 0
@@ -253,15 +253,15 @@ public class GeoHashExtensions {
         let topright: String = GeoHashExtensions.getAdjacent(right, Adjacent.TOP)
         let bottomright: String = GeoHashExtensions.getAdjacent(right, Adjacent.BOTTOM)
         let bottomleft: String = GeoHashExtensions.getAdjacent(left, Adjacent.BOTTOM)
-        adjacentAreas.append(geohash)
-        adjacentAreas.append(top)
-        adjacentAreas.append(topright)
-        adjacentAreas.append(right)
-        adjacentAreas.append(bottomright)
-        adjacentAreas.append(bottom)
-        adjacentAreas.append(bottomleft)
-        adjacentAreas.append(left)
-        adjacentAreas.append(topleft)
+        adjacentAreas.add(geohash)
+        adjacentAreas.add(top)
+        adjacentAreas.add(topright)
+        adjacentAreas.add(right)
+        adjacentAreas.add(bottomright)
+        adjacentAreas.add(bottom)
+        adjacentAreas.add(bottomleft)
+        adjacentAreas.add(left)
+        adjacentAreas.add(topleft)
         return adjacentAreas
     }
 
@@ -279,15 +279,15 @@ public class GeoHashExtensions {
         let bottomleft: String = GeoHashExtensions.getAdjacent(left, Adjacent.BOTTOM)
 
         var adjacentAreas: HashMap<String, String> = HashMap<String, String>()
-        adjacentAreas.put(Adjacent.CENTER, geohash)
-        adjacentAreas.put(Adjacent.TOP, top)
-        adjacentAreas.put(Adjacent.BOTTOM, bottom)
-        adjacentAreas.put(Adjacent.RIGHT, right)
-        adjacentAreas.put(Adjacent.LEFT, left)
-        adjacentAreas.put(Adjacent.TOP_LEFT, topleft)
-        adjacentAreas.put(Adjacent.TOP_RIGHT, topright)
-        adjacentAreas.put(Adjacent.BOTTOM_RIGHT, bottomright)
-        adjacentAreas.put(Adjacent.BOTTOM_LEFT, bottomleft)
+        adjacentAreas.add(Adjacent.CENTER, geohash)
+        adjacentAreas.add(Adjacent.TOP, top)
+        adjacentAreas.add(Adjacent.BOTTOM, bottom)
+        adjacentAreas.add(Adjacent.RIGHT, right)
+        adjacentAreas.add(Adjacent.LEFT, left)
+        adjacentAreas.add(Adjacent.TOP_LEFT, topleft)
+        adjacentAreas.add(Adjacent.TOP_RIGHT, topright)
+        adjacentAreas.add(Adjacent.BOTTOM_RIGHT, bottomright)
+        adjacentAreas.add(Adjacent.BOTTOM_LEFT, bottomleft)
 
         return adjacentAreas
     }
@@ -348,22 +348,22 @@ public class GeoHashExtensions {
             Adjacent.LEFT)
         var leftLeft = GeoHashExtensions.getAdjacent(adjacentAreas.get(Adjacent.LEFT).getOrThrow(), Adjacent.LEFT)
 
-        adjacentAreas.put(Adjacent.TOP_LEFT_TOP, topLeftTop)
-        adjacentAreas.put(Adjacent.TOP_LEFT_TOP_LEFT, topLeftTopLeft)
-        adjacentAreas.put(Adjacent.TOP_LEFT_LEFT, topLeftLeft)
-        adjacentAreas.put(Adjacent.TOP_TOP, topTop)
-        adjacentAreas.put(Adjacent.TOP_RIGHT_TOP, topRightTop)
-        adjacentAreas.put(Adjacent.TOP_RIGHT_RIGHT, topRightRight)
-        adjacentAreas.put(Adjacent.TOP_RIGHT_TOP_RIGHT, topRightTopRight)
-        adjacentAreas.put(Adjacent.RIGHT_RIGHT, rightRight)
-        adjacentAreas.put(Adjacent.BOTTOM_RIGHT_RIGHT, bottomRightRight)
-        adjacentAreas.put(Adjacent.BOTTOM_RIGHT_BOTTOM, bottomRightBottom)
-        adjacentAreas.put(Adjacent.BOTTOM_RIGHT_BOTTOM_RIGHT, bottomRightBottomRight)
-        adjacentAreas.put(Adjacent.BOTTOM_BOTTOM, bottomBottom)
-        adjacentAreas.put(Adjacent.BOTTOM_LEFT_BOTTOM, bottomLeftBottom)
-        adjacentAreas.put(Adjacent.BOTTOM_LEFT_BOTTOM_LEFT, bottomLeftBottomLeft)
-        adjacentAreas.put(Adjacent.BOTTOM_LEFT_LEFT, bottomLeftLeft)
-        adjacentAreas.put(Adjacent.LEFT_LEFT, leftLeft)
+        adjacentAreas.add(Adjacent.TOP_LEFT_TOP, topLeftTop)
+        adjacentAreas.add(Adjacent.TOP_LEFT_TOP_LEFT, topLeftTopLeft)
+        adjacentAreas.add(Adjacent.TOP_LEFT_LEFT, topLeftLeft)
+        adjacentAreas.add(Adjacent.TOP_TOP, topTop)
+        adjacentAreas.add(Adjacent.TOP_RIGHT_TOP, topRightTop)
+        adjacentAreas.add(Adjacent.TOP_RIGHT_RIGHT, topRightRight)
+        adjacentAreas.add(Adjacent.TOP_RIGHT_TOP_RIGHT, topRightTopRight)
+        adjacentAreas.add(Adjacent.RIGHT_RIGHT, rightRight)
+        adjacentAreas.add(Adjacent.BOTTOM_RIGHT_RIGHT, bottomRightRight)
+        adjacentAreas.add(Adjacent.BOTTOM_RIGHT_BOTTOM, bottomRightBottom)
+        adjacentAreas.add(Adjacent.BOTTOM_RIGHT_BOTTOM_RIGHT, bottomRightBottomRight)
+        adjacentAreas.add(Adjacent.BOTTOM_BOTTOM, bottomBottom)
+        adjacentAreas.add(Adjacent.BOTTOM_LEFT_BOTTOM, bottomLeftBottom)
+        adjacentAreas.add(Adjacent.BOTTOM_LEFT_BOTTOM_LEFT, bottomLeftBottomLeft)
+        adjacentAreas.add(Adjacent.BOTTOM_LEFT_LEFT, bottomLeftLeft)
+        adjacentAreas.add(Adjacent.LEFT_LEFT, leftLeft)
         return adjacentAreas
     }
 }

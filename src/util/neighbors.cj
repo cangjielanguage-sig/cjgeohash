@@ -22,21 +22,21 @@ public class Neighbors {
     static var bottom: HashMap<String, String> = HashMap<String, String>()
 
     public static func neighbor_put(direction: String): HashMap<String, String> {
-        right.put(Adjacent.EVEN, Neighbors.RIGHT_TOP)
-        right.put(Adjacent.ODD, Neighbors.TOP_RIGHT)
+        right.add(Adjacent.EVEN, Neighbors.RIGHT_TOP)
+        right.add(Adjacent.ODD, Neighbors.TOP_RIGHT)
 
-        left.put(Adjacent.EVEN, Neighbors.LEFT_BOTTOM)
-        left.put(Adjacent.ODD, Neighbors.BOTTOM_LEFT)
+        left.add(Adjacent.EVEN, Neighbors.LEFT_BOTTOM)
+        left.add(Adjacent.ODD, Neighbors.BOTTOM_LEFT)
 
-        top.put(Adjacent.EVEN, Neighbors.TOP_RIGHT)
-        top.put(Adjacent.ODD, Neighbors.RIGHT_TOP)
+        top.add(Adjacent.EVEN, Neighbors.TOP_RIGHT)
+        top.add(Adjacent.ODD, Neighbors.RIGHT_TOP)
 
-        bottom.put(Adjacent.EVEN, Neighbors.BOTTOM_LEFT)
-        bottom.put(Adjacent.ODD, Neighbors.LEFT_BOTTOM)
-        neighbors.put(Adjacent.TOP, right)
-        neighbors.put(Adjacent.BOTTOM, left)
-        neighbors.put(Adjacent.RIGHT, top)
-        neighbors.put(Adjacent.LEFT, bottom)
+        bottom.add(Adjacent.EVEN, Neighbors.BOTTOM_LEFT)
+        bottom.add(Adjacent.ODD, Neighbors.LEFT_BOTTOM)
+        neighbors.add(Adjacent.TOP, right)
+        neighbors.add(Adjacent.BOTTOM, left)
+        neighbors.add(Adjacent.RIGHT, top)
+        neighbors.add(Adjacent.LEFT, bottom)
         let target: HashMap<String, String> = Neighbors.neighbors.get(direction).getOrThrow()
         return target
     }

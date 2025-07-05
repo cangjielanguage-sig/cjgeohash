@@ -12,7 +12,7 @@ public class LocationExtensions {
         for (geoHashPoint in geohashes) {
             let distancePoint: DistancePoint = DistancePoint(geoHashPoint,
                 DistanceCalculator.distanceBetweenPoints(startPoint, geoHashPoint, measuringUnit))
-            distancePoints.append(distancePoint)
+            distancePoints.add(distancePoint)
         }
         return distancePoints
     }
@@ -40,7 +40,7 @@ public class LocationExtensions {
         distancePoints = sortByDistancePoint(distancePoints)
         var geosorted: ArrayList<Position> = ArrayList<Position>()
         for (i in distancePoints) {
-            geosorted.append(i.getPoint())
+            geosorted.add(i.getPoint())
         }
         return geosorted
     }

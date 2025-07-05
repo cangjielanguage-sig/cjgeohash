@@ -12,41 +12,41 @@ import std.unittest.testmacro.*
 import std.sort.*
 
 @Test
-func testSortByDistance():Unit {
+func testSortByDistance(): Unit {
     var geohashes: ArrayList<Position> = ArrayList<Position>()
-    geohashes.append(GeoHashPoint("u0vf2w1s5tsy"))
-    geohashes.append(GeoHashPoint("u0t3z7cnznrx"))
-    geohashes.append(GeoHashPoint("u0td0v9xnz28"))
+    geohashes.add(GeoHashPoint("u0vf2w1s5tsy"))
+    geohashes.add(GeoHashPoint("u0t3z7cnznrx"))
+    geohashes.add(GeoHashPoint("u0td0v9xnz28"))
     var startPoint: Position = GeoHashPoint("u11fyhzqhp3c")
 
     LocationExtensions.sortByDistance(startPoint, geohashes, METER)
 
     geohashes = ArrayList<Position>()
-    geohashes.append(GeoHashPoint("u0z4")) // below Wuerzburg
-    geohashes.append(GeoHashPoint("u1p1")) // right from Bad Hersfeld
-    geohashes.append(GeoHashPoint("u28j")) // Ingolstadt
-    geohashes.append(GeoHashPoint("u0zc4wp0k")) // Nurremberg at work
+    geohashes.add(GeoHashPoint("u0z4")) // below Wuerzburg
+    geohashes.add(GeoHashPoint("u1p1")) // right from Bad Hersfeld
+    geohashes.add(GeoHashPoint("u28j")) // Ingolstadt
+    geohashes.add(GeoHashPoint("u0zc4wp0k")) // Nurremberg at work
     startPoint = GeoHashPoint("u0ww") // Ludwigsburg
 
     LocationExtensions.sortByDistance(startPoint, geohashes, METER)
 }
 
 @Test
-func testSortByDistanceInMeters():Unit {
+func testSortByDistanceInMeters(): Unit {
     var actual: ArrayList<Position>
     var expected: ArrayList<Position>
     var geohashes: ArrayList<Position> = ArrayList<Position>()
-    geohashes.append(GeoHashPoint("u0t3z7cnznrx"))
-    geohashes.append(GeoHashPoint("u0td0v9xnz28"))
-    geohashes.append(GeoHashPoint("u0vf2w1s5tsy"))
+    geohashes.add(GeoHashPoint("u0t3z7cnznrx"))
+    geohashes.add(GeoHashPoint("u0td0v9xnz28"))
+    geohashes.add(GeoHashPoint("u0vf2w1s5tsy"))
     var startPoint: Position = GeoHashPoint("u11fyhzqhp3c")
     actual = LocationExtensions.sortByDistanceInMeters(startPoint, geohashes)
-    expected = ArrayList<Position>(GeoHashPoint("u0vf2w1s5tsy"), GeoHashPoint("u0td0v9xnz28"),
-        GeoHashPoint("u0t3z7cnznrx"))
+    expected = ArrayList<Position>(
+        [GeoHashPoint("u0vf2w1s5tsy"), GeoHashPoint("u0td0v9xnz28"), GeoHashPoint("u0t3z7cnznrx")])
     let arr: ArrayList<Int> = ArrayList<Int>()
     var cur: Int = 0
     for (i in expected) {
-        arr.append(cur)
+        arr.add(cur)
         cur++
     }
     for (i in arr) {
@@ -59,21 +59,21 @@ func testSortByDistanceInMeters():Unit {
     }
 
     geohashes = ArrayList<Position>()
-    geohashes.append(GeoHashPoint("u0z4")) // below Wuerzburg
-    geohashes.append(GeoHashPoint("u1p1")) // right from Bad Hersfeld
-    geohashes.append(GeoHashPoint("u28j")) // Ingolstadt
-    geohashes.append(GeoHashPoint("u0zc4wp0k")) // Nurremberg at work
+    geohashes.add(GeoHashPoint("u0z4")) // below Wuerzburg
+    geohashes.add(GeoHashPoint("u1p1")) // right from Bad Hersfeld
+    geohashes.add(GeoHashPoint("u28j")) // Ingolstadt
+    geohashes.add(GeoHashPoint("u0zc4wp0k")) // Nurremberg at work
     startPoint = GeoHashPoint("u0ww") // Ludwigsburg
 
     actual = LocationExtensions.sortByDistanceInMeters(startPoint, geohashes)
 
-    expected = ArrayList<Position>(GeoHashPoint(49.658203125, 10.01953125),
-        GeoHashPoint(49.42755460739136, 11.018106937408447), GeoHashPoint(48.779296875, 11.42578125),
-        GeoHashPoint(50.888671875, 10.01953125))
+    expected = ArrayList<Position>(
+        [GeoHashPoint(49.658203125, 10.01953125), GeoHashPoint(49.42755460739136, 11.018106937408447),
+            GeoHashPoint(48.779296875, 11.42578125), GeoHashPoint(50.888671875, 10.01953125)])
 
     cur = 0
     for (i in expected) {
-        arr.append(cur)
+        arr.add(cur)
         cur++
     }
     for (i in arr) {
