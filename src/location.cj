@@ -1,6 +1,5 @@
 package cjgeohash
 
-import std.math.*
 import cjgeohash.distance.*
 
 /*

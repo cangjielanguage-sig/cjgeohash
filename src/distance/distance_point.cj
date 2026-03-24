@@ -1,8 +1,6 @@
 package cjgeohash.distance
 
-import std.math.*
 import cjgeohash.api.*
-import cjgeohash.util.*
 
 public class DistancePoint <: Comparable<DistancePoint> {
     private var point: Position

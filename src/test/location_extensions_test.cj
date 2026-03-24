@@ -2,14 +2,12 @@ package cjgeohash.test
 
 import cjgeohash.util.*
 import cjgeohash.api.*
-import cjgeohash.distance.DistanceCalculator
 import cjgeohash.LocationExtensions
 import cjgeohash.test.util.Exp
 import cjgeohash.distance.MeasuringUnit
 import std.collection.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.sort.*
 
 @Test
 func testSortByDistance(): Unit {

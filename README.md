@@ -3,11 +3,6 @@
 </div>
 
 
-<p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.1.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
-</p>
-
 ## <img alt="" src="doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
 
 ### 1.1 项目特性

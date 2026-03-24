@@ -1,7 +1,6 @@
 package cjgeohash.model
 
 import std.collection.*
-import std.math.*
 
 public class Sectionizer {
     public static const DEFAULT_MAX_ITERATION: Int = 9999

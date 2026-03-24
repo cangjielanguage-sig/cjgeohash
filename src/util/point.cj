@@ -2,7 +2,6 @@ package cjgeohash.util
 
 import cjgeohash.api.Position
 import std.math
-import std.unittest
 
 public open class Point <: Position {
     private var latitude: Float64

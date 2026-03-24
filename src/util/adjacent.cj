@@ -1,9 +1,5 @@
 package cjgeohash.util
 
-import cjgeohash.api.Position
-import std.math
-import std.unittest
-
 public abstract class Adjacent {
     public static let BOTTOM: String = "bottom"
 

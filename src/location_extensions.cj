@@ -3,7 +3,6 @@ package cjgeohash
 import cjgeohash.api.Position
 import std.collection.*
 import cjgeohash.distance.*
-import std.sort.*
 
 public class LocationExtensions {
     public static func getDistancePoints(startPoint: Position, geohashes: ArrayList<Position>,

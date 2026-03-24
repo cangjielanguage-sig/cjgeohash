@@ -4,3 +4,4 @@ target/
 cjpm.lock
 .idea/
 *.cj.macrocall
+cangjie-repo.toml

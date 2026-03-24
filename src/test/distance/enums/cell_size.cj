@@ -1,7 +1,5 @@
 package cjgeohash.test.distance.enums
 
-import std.math.*
-
 public enum CellSize {
     | HEIGHT_1_CELL
     | HEIGHT_2_CELL

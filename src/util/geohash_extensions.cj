@@ -1,8 +1,6 @@
 package cjgeohash.util
 
-import cjgeohash.api.Position
 import std.math.*
-import std.unittest.*
 import std.collection.*
 import std.unicode.*
 

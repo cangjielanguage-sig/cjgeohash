@@ -1,15 +1,10 @@
 package cjgeohash.test.distance
 
-import cjgeohash.distance.DistanceCalculator
 import cjgeohash.distance.DistancePoint
-import cjgeohash.util.GeoHashPoint
 import cjgeohash.util.Point
-import cjgeohash.util.GeoHashExtensions
-import cjgeohash.util.Adjacent
 import cjgeohash.api.Position
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.collection.*
 
 @Test
 public class DistancePointTest {

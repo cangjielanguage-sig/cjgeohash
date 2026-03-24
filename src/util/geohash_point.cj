@@ -1,9 +1,7 @@
 package cjgeohash.util
 
 import cjgeohash.api.Position
-import std.math.*
 import std.math.numeric.*
-import std.unittest
 
 public class GeoHashPoint <: Point {
     public static let GEOHASH_KEY: String = "GEOHASH_KEY"

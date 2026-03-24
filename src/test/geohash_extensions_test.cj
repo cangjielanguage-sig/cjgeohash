@@ -1,6 +1,5 @@
 package cjgeohash.test
 
-import cjgeohash.distance.DistanceCalculator
 import cjgeohash.util.GeoHashExtensions
 import cjgeohash.util.Adjacent
 import cjgeohash.util.FirstRingRegion
